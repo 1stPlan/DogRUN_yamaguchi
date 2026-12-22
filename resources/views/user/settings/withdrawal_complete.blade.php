@@ -1,5 +1,5 @@
 @extends('user.layouts.app_user')
-@section('title', '会員登録完了')
+@section('title', '退会完了')
 
 @section('css')
 <link rel="stylesheet" href="{{ asset('css/page/user/setting/setting_withdrawal.css') }}">
@@ -8,7 +8,7 @@
 @section('content')
 <section class="withdrawal">
   <div class="withdrawal__inner">
-    <h3 class="withdrawal__title">退会(完了)<</h3>
+    <h3 class="withdrawal__title">退会(完了)</h3>
 
     <div class="card border-0">
 
@@ -28,5 +28,4 @@
     </div>
   </div>
 </section>
-@include('components.footer_button')
 @endsection

@@ -128,7 +128,7 @@ class IndexController extends Controller
 
             if (isset($data['img_url'])) {
                 $extension = $request->file('img_url')->getClientOriginalExtension();
-                $path = Storage::disk('local')->putFileAs('public/image/event/', $data['img_url'], $data['name'].'.'.$extension, 'public');
+                $path = Storage::disk('local')->putFileAs('public/image/event/', $data['img_url'], $data['title'].'.'.$extension, 'public');
 
                 $filepath = pathinfo(Storage::url($path));
                 $data['img_url'] = $filepath['filename'];
