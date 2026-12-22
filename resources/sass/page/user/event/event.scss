@@ -113,13 +113,13 @@
     .slick-track {
       display: flex;
       gap: min(3.57vw, 50px);
-      // min-height: clamp(310px, 36vw, 420px);
+      min-height: clamp(310px, 36vw, 420px);
     }
   }
   &__item {
     box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
     padding: 20px;
-    // min-height: clamp(300px, 35vw, 410px);
+    min-height: clamp(300px, 35vw, 410px);
     border: 1px solid rgba(0, 0, 0, 0.2);
     position: relative;
     border-radius: 5px;
