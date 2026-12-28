@@ -77,14 +77,6 @@
         </div>
       </div>
 
-      <div class="row">
-        <div class="login__register-txt col-12">
-          初めてご利用の方はこちら
-        </div>
-
-        <a href="{{ route('register') }}" class="login__btn btn col-md-5 col-8">新規会員登録</a>
-      </div>
-
     </div>
 
   </div>

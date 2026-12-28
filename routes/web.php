@@ -30,7 +30,6 @@ Route::namespace('Place')->group(function () {
 });
 
 // 会員登録
-Route::post('/register', 'Auth\RegisterController@register')->name('register');
 Route::get('/confirm', 'Auth\RegisterController@confirm')->name('confirm');
 Route::get('/complete', 'Auth\RegisterController@complete')->name('complete');
 
@@ -41,7 +40,7 @@ Route::get('/password/reset/complete', 'Auth\ResetPasswordController@reset_compl
 
 // ログイン認証関連
 Auth::routes([
-    'register' => true,
+    'register' => false,
     'reset' => true,
     'verify' => true,
 ]);
@@ -127,7 +126,7 @@ Route::namespace('Admin')->prefix('admin')->name('admin.')->group(function () {
 
     // ログイン認証関連
     Auth::routes([
-        'register' => true,
+        'register' => false,
         'reset' => false,
         'verify' => false,
     ]);

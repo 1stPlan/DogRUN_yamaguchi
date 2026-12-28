@@ -50,6 +50,11 @@
 
     <div class="top">
 
+        <div class="site-notice" style="max-width: 960px; margin: 16px auto; padding: 16px 20px; background: #fff8e6; border: 1px solid #e3c878; border-radius: 8px; line-height: 1.8;">
+            <p style="font-weight: bold; margin: 0 0 8px;">【お知らせ】新規会員登録の停止について</p>
+            <p style="margin: 0;">DogRUNでは、12月28日をもちまして、新規の会員登録を停止しました。<br>既存の会員アカウントは、一定期間保管したうえで、責任を持って削除いたします。</p>
+        </div>
+
         <div class="top__page_header">
             <h2 class="top__page_title">DOGRUN</h2>
             <span class="top__page_exp">【 山口県のドッグラン情報を素早く検索 】</span>

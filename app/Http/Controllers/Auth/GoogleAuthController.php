@@ -28,8 +28,12 @@ class GoogleAuthController extends Controller
         try {
             $googleUser = Socialite::driver('google')->user();
 
-            // ユーザーを取得または作成
+            // ユーザーを取得（新規会員登録は停止中のため、未登録の場合は作成しない）
             $user = $this->findOrCreateUser($googleUser);
+
+            if (!$user) {
+                return redirect()->route('login')->with('error', '新規会員登録は停止しています');
+            }
 
             // ログイン
             Auth::login($user);
@@ -60,13 +64,8 @@ class GoogleAuthController extends Controller
                     'email' => $googleUser->getEmail(),
                 ]);
             } else {
-                // 新しいユーザーを作成
-                $user = User::create([
-                    'name' => $googleUser->getName(),
-                    'email' => $googleUser->getEmail(),
-                    'password' => Hash::make(Str::random(16)), // ランダムパスワード
-                    'google_id' => $googleUser->getId(),
-                ]);
+                // 新規会員登録は停止中のため、新しいユーザーは作成しない
+                return null;
             }
         }
 
