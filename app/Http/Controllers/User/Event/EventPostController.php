@@ -18,7 +18,7 @@ class EventPostController extends Controller
     //  $this->middleware('auth:user');
     // }
 
-    public function show($event, User $user)
+    public function show(Request $request, $event, User $user)
     {
 
         $post = EventPost::eventId($event)->first();
@@ -36,6 +36,7 @@ class EventPostController extends Controller
                 'post' => $post,
                 'user' => $user,
                 'users' => $users,
+                'guest_token_hash' => $request->cookie('dogrun_guest_token') ? hash('sha256', $request->cookie('dogrun_guest_token')) : null,
             ]);
     }
 

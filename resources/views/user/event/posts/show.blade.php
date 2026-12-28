@@ -99,31 +99,31 @@
 
     <ul class="post_show__list">
       @forelse ($post->comments as $comment)
-        <!-- @if($comment->delete == 0) -->
-          @if($comment->user_id == Auth::id())
-            <li class="post_show__item  post_show__item--balloon_r">
-              @foreach ($users as $user)
-                @if($user->id == $comment->user_id)
-                  <p class="post_show__item-text">{{ $comment->body }}<a href="#" class="del" onclick="deletePost(this);" data-id="{{ $comment->id }}">[x]</a></p>
-                  <a class="post_show__item-link" tabindex="-1">
-                    <div class="post_show__item-pic">
-                      @if($user->img_no)
-                      <img src="{{ asset('/images/dogs/' . $user->img_no . '.jpg') }}" alt="" width="100%">
-                      @else
-                      <img src="{{ asset('/images/sample.png') }}" alt="" width="100%">
-                      @endif
-                    </div>
-                  </a>
+        @php
+          $isMine = (Auth::check() && $comment->user_id !== null && $comment->user_id == Auth::id())
+            || (!empty($guest_token_hash) && !empty($comment->delete_token) && hash_equals($comment->delete_token, $guest_token_hash));
+        @endphp
+        @if($isMine)
+          <li class="post_show__item  post_show__item--balloon_r">
+            <p class="post_show__item-text">{{ $comment->body }}<a href="#" class="del" onclick="deletePost(this);" data-id="{{ $comment->id }}">[x]</a></p>
+            <a class="post_show__item-link" tabindex="-1">
+              <div class="post_show__item-pic">
+                @if($comment->user_id && $comment->users && $comment->users->img_no)
+                <img src="{{ asset('/images/dogs/' . $comment->users->img_no . '.jpg') }}" alt="" width="100%">
+                @else
+                <img src="{{ asset('/images/sample.png') }}" alt="" width="100%">
                 @endif
-              @endforeach
-            </li>
+              </div>
+            </a>
+          </li>
 
-            <form method="post" action="{{ action('User\Event\EventCommentController@destroy', $comment) }}" id="form_{{ $comment->id }}">
-              {{ csrf_field() }}
-              {{ method_field('delete') }}
-            </form>
-          @else
-            <li class="post_show__item  post_show__item--balloon_l">
+          <form method="post" action="{{ action('User\Event\EventCommentController@destroy', $comment) }}" id="form_{{ $comment->id }}">
+            {{ csrf_field() }}
+            {{ method_field('delete') }}
+          </form>
+        @else
+          <li class="post_show__item  post_show__item--balloon_l">
+            @if($comment->user_id)
               @foreach ($users as $user)
                 @if($user->id == $comment->user_id)
                   <a class="post_show__item-link" tabindex="-1" onclick="showProfile(this);" data-id="{{ $user->id }}" data-name="{{ $user->name }}" data-img="{{ $user-> img_no }}" data-type="{{ $user-> type }}" data-login_count="{{ $user-> login_count }}" data-target="{{ $user-> intro }}">
@@ -138,9 +138,16 @@
                   <p class="post_show__item-text">{{ $comment->body }}</p>
                 @endif
               @endforeach
-            </li>
-          @endif
-         <!-- @endif -->
+            @else
+              <a class="post_show__item-link" tabindex="-1">
+                <div class="post_show__item-pic">
+                  <img class="post_show__item-img" src="{{ asset('/images/sample.png') }}" alt="" width="100%">
+                </div>
+              </a>
+              <p class="post_show__item-text"><span style="display:block; font-size:0.8em; opacity:0.7;">{{ $comment->guest_name ?: '名無しさん' }}</span>{{ $comment->body }}</p>
+            @endif
+          </li>
+        @endif
       @empty
       <li>【 初めのコメントを投稿してください。 】</li>
       @endforelse
@@ -162,6 +169,7 @@
 
     <form class="comment_form__form" method="post" action="{{ route('user.event.comment.store', $post) }}">
       {{ csrf_field() }}
+      <input type="text" name="website" value="" style="display:none" tabindex="-1" autocomplete="off">
       @auth
         <input class="comment_form__input" type="text" name="body" placeholder="" value="{{ old('body') }}">
         @if ($errors->has('body'))
@@ -169,14 +177,13 @@
         @endif
         <input class="comment_form__submit" type="submit" value="コメント">
       @else
-        <input class="comment_form__input comment_form__input--disabled" type="text" name="body" placeholder="" value="" disabled>
-        <input class="comment_form__submit comment_form__submit--disabled" type="button" value="コメント" disabled>
+        <input class="comment_form__input" type="text" name="guest_name" placeholder="名前（任意）" value="{{ old('guest_name') }}" style="margin-bottom:8px;">
+        <input class="comment_form__input" type="text" name="body" placeholder="コメントを書く" value="{{ old('body') }}">
+        @if ($errors->has('body'))
+        <span class="error">{{ $errors->first('body') }}</span>
+        @endif
+        <input class="comment_form__submit" type="submit" value="コメント">
       @endauth
-
-      <!-- ツールチップ（ログインしていない場合のみ表示） -->
-      @guest
-        <div class="tooltip-message">ログインが必要です</div>
-      @endguest
     </form>
 
   </div>

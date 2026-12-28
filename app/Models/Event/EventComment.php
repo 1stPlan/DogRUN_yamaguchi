@@ -15,7 +15,13 @@ class EventComment extends Model
     protected $fillable = [
         'body',
         'user_id',
+        'guest_name',
+        'delete_token',
         'event_post_id',
+    ];
+
+    protected $hidden = [
+        'delete_token',
     ];
 
     protected $guarded = [];

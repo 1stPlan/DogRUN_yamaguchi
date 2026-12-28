@@ -68,7 +68,7 @@ Route::namespace('User')->prefix('user')->name('user.')->group(function () {
         Route::get('/event/posts/{event}', 'EventPostController@show')->name('event.post.show');
 
 
-        Route::post('/event/posts/{event}/comments', 'EventCommentController@store')->name('event.comment.store');
+        Route::post('/event/posts/{event}/comments', 'EventCommentController@store')->name('event.comment.store')->middleware('throttle:5,1');
         Route::delete('/event/posts/comments/{comment}', 'EventCommentController@destroy')->name('event.comment.destroy');
 
         Route::middleware('auth:user')->group(function () {
