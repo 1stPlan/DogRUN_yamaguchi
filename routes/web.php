@@ -46,8 +46,6 @@ Auth::routes([
 ]);
 
 // Google認証ルート
-Route::get('/auth/google', 'Auth\GoogleAuthController@redirectToGoogle')->name('google.auth');
-Route::get('/auth/google/callback', 'Auth\GoogleAuthController@handleGoogleCallback')->name('google.callback');
 
 // ログイン認証後
 Route::middleware('auth:user')->group(function () {

@@ -67,16 +67,6 @@
 
       </form>
 
-      <!-- Googleログインボタン -->
-      <div class="login__google row mt-3">
-        <div class="col-12 text-center">
-          <p class="login__google_txt">または</p>
-          <a href="{{ route('google.auth') }}" class="mt-3 col-md-5 col-8 mx-auto btn login__btn login__btn--google">
-            <i class="fab fa-google"></i> Googleでログイン
-          </a>
-        </div>
-      </div>
-
     </div>
 
   </div>
